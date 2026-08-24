@@ -1,0 +1,565 @@
+/* ==============================
+   RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f8fa;
+    color: #15171a;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* ==============================
+   BACKGROUND
+================================= */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 0%,
+        rgba(0, 0, 0, 0.35) 65%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+    z-index: -2;
+}
+
+
+/* ==============================
+   SOFT LIGHT EFFECTS
+================================= */
+
+.glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.14;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    animation: floatGlow 12s ease-in-out infinite;
+}
+
+.glow-one {
+    background: #9bb8ff;
+    top: -180px;
+    right: -100px;
+}
+
+.glow-two {
+    background: #c8d5ff;
+    bottom: -200px;
+    left: -150px;
+
+    animation-delay: -5s;
+}
+
+
+@keyframes floatGlow {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(30px, 25px);
+    }
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==============================
+   HERO
+================================= */
+
+.hero {
+    padding-top: 15vh;
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    animation:
+        heroEnter 0.9s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+
+@keyframes heroEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==============================
+   EYEBROW
+================================= */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #626870;
+
+    margin-bottom: 28px;
+
+    letter-spacing: 0.02em;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #3c7a52;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 4px rgba(60, 122, 82, 0.10);
+
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+
+/* ==============================
+   NAME
+================================= */
+
+h1 {
+    font-size: clamp(48px, 7vw, 88px);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.055em;
+
+    font-weight: 650;
+
+    margin-bottom: 28px;
+}
+
+h1 span {
+    color: #777d84;
+}
+
+
+/* ==============================
+   TAGLINE
+================================= */
+
+.hero h2 {
+    font-size: clamp(19px, 2.3vw, 27px);
+
+    font-weight: 450;
+
+    color: #30343a;
+
+    letter-spacing: -0.02em;
+
+    margin-bottom: 22px;
+}
+
+
+/* ==============================
+   INTRO
+================================= */
+
+.intro {
+    max-width: 650px;
+
+    font-size: 16px;
+
+    line-height: 1.75;
+
+    color: #6a7077;
+}
+
+
+/* ==============================
+   NAVIGATION
+================================= */
+
+.navigation {
+    margin-top: 75px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    animation:
+        cardsEnter 0.9s
+        0.25s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+
+@keyframes cardsEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==============================
+   CARDS
+================================= */
+
+.nav-card {
+    position: relative;
+
+    min-height: 145px;
+
+    padding: 27px 29px;
+
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    background: rgba(255, 255, 255, 0.68);
+
+    border: 1px solid rgba(0, 0, 0, 0.075);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+
+/* subtle top line */
+
+.nav-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #222;
+
+    transition: width 0.45s ease;
+}
+
+
+.nav-card:hover {
+    transform: translateY(-6px);
+
+    background: rgba(255, 255, 255, 0.92);
+
+    border-color: rgba(0, 0, 0, 0.13);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.08);
+}
+
+
+.nav-card:hover::before {
+    width: 100%;
+}
+
+
+/* ==============================
+   CARD NUMBER
+================================= */
+
+.card-number {
+    position: absolute;
+
+    top: 22px;
+    left: 27px;
+
+    font-size: 11px;
+
+    color: #a0a5aa;
+
+    letter-spacing: 0.08em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==============================
+   CARD CONTENT
+================================= */
+
+.card-content {
+    margin-top: 15px;
+}
+
+.card-content h3 {
+    font-size: 23px;
+
+    font-weight: 600;
+
+    letter-spacing: -0.025em;
+
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    font-size: 13px;
+
+    color: #7a8087;
+
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   ARROW
+================================= */
+
+.arrow {
+    position: absolute;
+
+    right: 27px;
+    bottom: 23px;
+
+    font-size: 20px;
+
+    color: #777d83;
+
+    transition:
+        transform 0.35s ease,
+        color 0.35s ease;
+}
+
+
+.nav-card:hover .arrow {
+    transform: translate(4px, -4px);
+
+    color: #111;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    margin-top: auto;
+
+    padding: 50px 0 28px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 11px;
+
+    color: #9a9fa5;
+
+    letter-spacing: 0.04em;
+
+    opacity: 0;
+    animation:
+        footerEnter 0.8s
+        0.55s
+        ease
+        forwards;
+}
+
+
+@keyframes footerEnter {
+    to {
+        opacity: 1;
+    }
+}
+
+
+.footer-right {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.separator {
+    color: #c5c8cb;
+}
+
+
+/* ==============================
+   MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 32px, 550px);
+    }
+
+    .hero {
+        padding-top: 10vh;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+
+        line-height: 1.5;
+
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: clamp(45px, 13vw, 68px);
+
+        margin-bottom: 24px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+
+        line-height: 1.4;
+    }
+
+    .intro {
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+    .navigation {
+        grid-template-columns: 1fr;
+
+        margin-top: 50px;
+    }
+
+    .nav-card {
+        min-height: 130px;
+    }
+
+    footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding-top: 40px;
+    }
+
+    .footer-right {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==============================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
